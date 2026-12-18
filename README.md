@@ -48,3 +48,4 @@ A new project needs a `slug`, `category` (one of the filter labels), `title`, `b
 Every form posts JSON to `POST /api/contact`. The route checks name, email, and message length and returns `{ ok: true }` or `{ ok: false, errors }`. Sending mail is marked with a TODO in `src/app/api/contact/route.ts` until an email provider is connected.
 # vkinternationallimited.com
 # vkinternationallimited.com
+# vkinternationallimited.com
