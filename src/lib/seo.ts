@@ -37,21 +37,27 @@ export const business = {
   areas: ["Hong Kong", "Kowloon", "Tsim Sha Tsui", "Hong Kong Island", "New Territories"],
 };
 
-export function pageMeta(input: { title: string; description: string; path: string }): Metadata {
-  const url = new URL(input.path, SITE_URL).toString();
+export function pageMeta(input: { title: string; description: string; path: string; locale?: "en-HK" | "zh-HK" }): Metadata {
+  const enPath = input.path.replace(/^\/zh-hk/, "") || "/";
+  const zhPath = enPath === "/" ? "/zh-hk" : `/zh-hk${enPath}`;
+  const url = new URL(input.locale === "zh-HK" ? zhPath : enPath, SITE_URL).toString();
   return {
     title: input.title,
     description: input.description,
     alternates: {
       canonical: url,
-      languages: { "en-HK": url },
+      languages: {
+        "en-HK": new URL(enPath, SITE_URL).toString(),
+        "zh-HK": new URL(zhPath, SITE_URL).toString(),
+        "x-default": new URL(enPath, SITE_URL).toString(),
+      },
     },
     robots: isProduction
       ? { index: true, follow: true }
       : { index: false, follow: false, nocache: true },
     openGraph: {
       type: "website",
-      locale: "en_HK",
+      locale: input.locale === "zh-HK" ? "zh_HK" : "en_HK",
       siteName: SITE_NAME,
       url,
       title: `${input.title} | ${SITE_NAME}`,

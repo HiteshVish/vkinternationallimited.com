@@ -18,10 +18,11 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-2 text-[15px] lg:col-span-3">
           <Link href="/services" className="link-underline text-muted">Services</Link>
-          <Link href="/procurement" className="link-underline text-muted">Procurement</Link>
-          <Link href="/projects" className="link-underline text-muted">Projects</Link>
-          <Link href="/hong-kong-it-support" className="link-underline text-muted">Hong Kong IT support</Link>
-          <Link href="/about-us#terms" className="link-underline text-muted">Terms</Link>
+          <Link href="/services/it-hardware-procurement" className="link-underline text-muted">Hardware procurement</Link>
+          <Link href="/services/office-it-relocation" className="link-underline text-muted">Office IT relocation</Link>
+          <Link href="/blog" className="link-underline text-muted">Guides</Link>
+          <Link href="/privacy" className="link-underline text-muted">Privacy</Link>
+          <Link href="/terms" className="link-underline text-muted">Terms</Link>
         </div>
       </div>
       <div className="border-t border-border px-5 py-4 text-[13px] text-muted lg:px-8">

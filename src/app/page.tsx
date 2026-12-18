@@ -7,7 +7,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
 import { webPageSchema } from "@/lib/schema";
 import { ContactForm } from "@/components/ContactForm";
-import { Reveal } from "@/components/Reveal";
+import dynamic from "next/dynamic";
+
+const Reveal = dynamic(() => import("@/components/Reveal").then((mod) => mod.Reveal));
 import { HeroFrame } from "@/components/HeroFrame";
 import { contact, featuredProjects, hero, homeServices } from "@/data/site";
 

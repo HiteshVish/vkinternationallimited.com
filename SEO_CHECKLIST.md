@@ -43,6 +43,19 @@
 - `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_ID`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`
 - A cookie notice was not added, so the layout stays the same. Add one if legal review says GA4 needs it
 
+## Phase 2
+- Seven service pages under `/services/[slug]`, with FAQ, Service, and breadcrumb schema, linked from Services and the footer
+- Six guides under `/blog`, English and Traditional Chinese, with Article schema and dates in the sitemap
+- `/zh-hk` pages, hreflang `en-HK`, `zh-HK`, and `x-default`, and a language switcher
+- About: who we are (names [CONFIRM]), how we work, partners limited to what is already named, reviews and video only if `src/data/trust.ts` has real entries
+- `/privacy` and `/terms`, linked in the footer. Legal wording is [CONFIRM]
+- Lite YouTube embed renders only when a real video URL is added
+- Related links and service-area links on service, guide, and project pages
+- Sitemap `lastModified` uses 2026-12-18 or the content date, not the build clock
+- Page fade is CSS. The below-fold homepage reveal loads in a separate chunk
+- GA4 also records outbound clicks and scroll depth on service pages. Clarity loads only if `NEXT_PUBLIC_CLARITY_ID` is set
+- Production `*.vercel.app` hosts redirect to the primary domain. Other hosts stay noindex. Old URLs are an empty list until you confirm them
+
 ## Off-site (not coded)
 - Google Business Profile: category IT services or computer support, then verify the Chevalier House address
 - Bing Places and Apple Business Connect

@@ -10,6 +10,7 @@ import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationSchema, webSiteSchema } from "@/lib/schema";
 import { isProduction, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { headers } from "next/headers";
 
 const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-fraunces", display: "swap" });
@@ -41,9 +42,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const lang = (await headers()).get("x-locale") === "zh-HK" ? "zh-HK" : "en-HK";
   return (
-    <html lang="en-HK" className={`${dm.variable} ${fraunces.variable} ${jetbrains.variable} light`} suppressHydrationWarning>
+    <html lang={lang} className={`${dm.variable} ${fraunces.variable} ${jetbrains.variable} light`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -8,15 +8,18 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    if (process.env.ENABLE_VERCEL_REDIRECT !== "true") return [];
-    return [
-      {
+    const rules: { source: string; destination: string; permanent: boolean; has?: { type: "host"; value: string }[] }[] = [
+      // [CONFIRM] previous-site paths. Example: { source: "/old-path", destination: "/services", permanent: true },
+    ];
+    if (process.env.VERCEL_ENV === "production" || process.env.ENABLE_VERCEL_REDIRECT === "true") {
+      rules.push({
         source: "/:path*",
-        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
         destination: "https://www.vkinternationallimited.com/:path*",
         permanent: true,
-      },
-    ];
+        has: [{ type: "host", value: "(?<host>.*)\\.vercel\\.app" }],
+      });
+    }
+    return rules;
   },
   async headers() {
     return [

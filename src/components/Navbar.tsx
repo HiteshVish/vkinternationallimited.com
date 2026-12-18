@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { contact, nav } from "@/data/site";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 export function Navbar() {
   const path = usePathname();
@@ -38,6 +39,7 @@ export function Navbar() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
+            <LanguageSwitch />
             <button type="button" onClick={() => setTheme(dark ? "light" : "dark")} className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-border text-text" aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
               {dark ? <Sun className="h-4 w-4" strokeWidth={1.5} aria-hidden /> : <Moon className="h-4 w-4" strokeWidth={1.5} aria-hidden />}
             </button>

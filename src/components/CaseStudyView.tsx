@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { projects } from "@/data/content";
 import { Button } from "@/components/Button";
@@ -39,6 +40,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
         <div className="lg:col-span-6 lg:col-start-7">
           <p className="text-[16px] leading-7 text-muted">Tell us the floor, the number of desks, and the weekend you have. We will say what can be done in that window.</p>
           <div className="mt-6"><Button href="/contact">Book a site visit</Button></div>
+          <p className="mt-4 text-[16px]"><Link className="link-underline text-accent" href="/services/office-it-relocation">Office IT relocation</Link> · <Link className="link-underline text-accent" href="/blog">Guides</Link></p>
         </div>
       </section>
       {open ? (
