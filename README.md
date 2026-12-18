@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VK International Limited
 
-## Getting Started
+Next.js site for VK International Limited. Push this `vk-international` folder to GitHub. Do not commit `node_modules` or `.next` (both are in `.gitignore`). The Stitch HTML folders next to this app are design source only and are not required to run the site.
 
-First, run the development server:
+Light theme is the default. Dark mode is the navbar icon.
+
+## Setup
 
 ```bash
+cd vk-international
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Optional: set `NEXT_PUBLIC_SITE_URL` to the public origin so Open Graph URLs resolve correctly.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app` — App Router pages, `not-found`, favicon (`icon.svg`), and `api/contact`
+- `src/components` — Navbar, footer, forms, and shared UI
+- `src/data/site.ts` — navigation, contact details, home stats, logos, testimonials
+- `src/data/content.ts` — services, procurement catalog, FAQs, projects, case study
+- `public/images` — images copied from the Stitch export, grouped by page
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Editing content
 
-## Deploy on Vercel
+Change copy in `src/data`, not in the page components.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Site-wide phone, email, address, and WhatsApp: `src/data/site.ts` (`contact`)
+- Home services and featured projects: `src/data/site.ts`
+- Services, FAQs, catalog, principles, and the project list: `src/data/content.ts`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A new project needs a `slug`, `category` (one of the filter labels), `title`, `body`, and `image` path. The case study route is `/projects/[slug]`.
+
+## Contact form
+
+Every form posts JSON to `POST /api/contact`. The route checks name, email, and message length and returns `{ ok: true }` or `{ ok: false, errors }`. Sending mail is marked with a TODO in `src/app/api/contact/route.ts` until an email provider is connected.
+# vkinternationallimited.com
