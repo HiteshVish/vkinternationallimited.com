@@ -1,0 +1,269 @@
+VK INTERNATIONAL LIMITED — WEBSITE PROJECT DETAILS
+================================================
+This file describes the Next.js site in the vk-international folder.
+The folders next to it (vk_international_*) are the original Google Stitch
+HTML export. Do not edit those if you want to keep the source designs.
+Last written: 18 December 2026.
+
+
+1. WHAT THE COMPANY IS
+----------------------
+VK International Limited is a small Hong Kong IT company.
+They buy office hardware, install it, support it, and move office IT.
+
+Confirmed details used on the site:
+- Address: Unit 308, 3/F, Chevalier House, 45-51 Chatham Road South, Tsim Sha Tsui, Hong Kong
+- Phone: +852 5428 3764
+- WhatsApp: https://wa.me/85254283764
+- Email: support@vkinternationallimited.com
+- India associate: MSP Professionals (remote IT support)
+
+Anything marked [CONFIRM] is NOT verified. Confirm or delete it before launch.
+That includes some client names, seat counts, districts, response times, and office hours.
+
+
+2. HOW TO RUN
+-------------
+cd vk-international
+npm install
+npm run dev          development (normally http://localhost:3000)
+npm run lint         check code
+npm run build        production build
+npm run start        serve the production build
+
+This session has been served at http://localhost:3456.
+
+If the homepage shows Internal Server Error after a production build:
+stop the dev server, delete the .next folder, then run npm run dev again.
+Do not run npm run build while npm run dev is running. They share .next.
+
+Optional environment variable:
+NEXT_PUBLIC_SITE_URL = the public site address, used for Open Graph links.
+
+
+3. TECHNOLOGY
+-------------
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS v4 (colors are CSS variables in src/app/globals.css, not a separate tailwind.config file)
+- React
+- next-themes (light / dark toggle, saved in localStorage key "theme")
+- framer-motion (short fade only)
+- lucide-react (icons; little used after the redesign)
+- next/font: Fraunces (headlines), DM Sans (body), JetBrains Mono (small labels)
+- next/image for photographs
+
+
+4. DESIGN DIRECTION
+-------------------
+"Quiet, practical, trustworthy." A local engineering office, not a SaaS product.
+
+Rules in the current design:
+- Left-aligned headlines
+- Asymmetric layouts (about 7 columns / 5 columns)
+- 1px lines between sections
+- Buttons are solid rectangles with about 6px corner radius
+- Secondary actions are underline links
+- No glow, no glass blur, no floating cards, no logo marquee, no fake counters
+- Motion: 200ms fade-up when a section scrolls in, underline grows on link hover
+- Respects prefers-reduced-motion
+- Photographs are still stock placeholders. Search the code for "TODO: Replace with real photo"
+
+
+5. COLORS
+---------
+Defined in src/app/globals.css. Components use names such as bg-background,
+text-text, text-muted, bg-accent, border-border. Do not paste new hex codes
+into components. Change the variables instead.
+
+LIGHT THEME (default)
+- Page background / surface     #F4F1EA   warm off-white paper
+- Raised surface                #FBF9F4
+- Input / alt surface           #EBE6DC
+- Border                        #D4CEC3
+- Soft border                   #C9C2B6
+- Text                          #1B1A17   near-black
+- Muted text                    #5C574E
+- Accent (links and buttons)    #0F5C5C   deep teal
+- Text on accent                #F4F1EA
+- Accent container              #D7E4E2
+- Amber (rare)                  #8A5A12
+- Error                         #8F2D2D
+- WhatsApp                      #1F6B45
+- Navbar background             #F4F1EA
+- Card shadow                   none
+
+DARK THEME (Dark control in the navbar)
+- Page background               #1B1A17   warm charcoal, not pure black
+- Raised surface                #24221E
+- Alt surface                   #2E2B26
+- Border                        #3A362F
+- Soft border                   #322F29
+- Text                          #F4F1EA
+- Muted text                    #B7B0A4
+- Accent                        #7DABA6   muted teal so it stays readable
+- Text on accent                #1B1A17
+- Accent container              #1E3331
+- Amber                         #D7B07A
+- Error                         #E7A3A3
+- WhatsApp                      #8FBFA4
+- Navbar background             #1B1A17
+
+Selection (highlighted text) uses the accent color.
+Focus rings are a 2px accent outline with a 3px offset.
+
+
+6. TYPE
+-------
+- Headlines: Fraunces, weight 500 or 600, tight line height (about 1.05)
+- Body: DM Sans, 400 and 500, about 16–18px, line height about 1.6
+- Small labels: JetBrains Mono, 12px, uppercase, letter-spacing 0.08em
+- Corner radius: 4px to 8px only (buttons use 6px)
+
+
+7. PAGES AND FILES
+------------------
+Route                  File
+/                      src/app/page.tsx
+/services              src/app/services/page.tsx
+/procurement           src/app/procurement/page.tsx
+/projects              src/app/projects/page.tsx
+/projects/[slug]       src/app/projects/[slug]/page.tsx
+                       visual part: src/components/CaseStudyView.tsx
+/partners              src/app/partners/page.tsx
+/about-us              src/app/about-us/page.tsx
+/contact               src/app/contact/page.tsx
+404                    src/app/not-found.tsx
+POST /api/contact      src/app/api/contact/route.ts
+
+Shared layout: src/app/layout.tsx
+Theme provider: src/app/providers.tsx
+Favicon: src/app/icon.svg
+Global CSS: src/app/globals.css
+
+Shared components:
+- src/components/Navbar.tsx          text links, Light/Dark, mobile menu (Escape closes it)
+- src/components/Footer.tsx          address, phone, email, hours marked [CONFIRM]
+- src/components/Button.tsx          solid button or underline link
+- src/components/SectionHeading.tsx
+- src/components/ContactForm.tsx     used on home, procurement, about, partners, contact
+- src/components/Accordion.tsx       services FAQ
+- src/components/CtaBand.tsx
+- src/components/Reveal.tsx          fade-up
+- src/components/FloatingWhatsApp.tsx
+- src/components/PageFade.tsx
+
+Old files no longer used by pages (safe to ignore or delete):
+- src/components/HeroFloat.tsx
+- src/components/StatCounter.tsx
+- src/components/LogoMarquee.tsx
+
+Each page sets its own title, description, and Open Graph metadata.
+
+
+8. WHERE THE WORDS LIVE
+-----------------------
+Change copy in the data files, then the pages pick it up.
+
+src/data/site.ts
+- nav links
+- contact (phone, email, address, WhatsApp)
+- logos / partners
+- homeServices (the four items on the homepage)
+- featuredProjects (three jobs linked from the homepage)
+- steps: leftover from the old design, not shown on the current homepage
+
+src/data/content.ts
+- services (six items on /services)
+- models (one-time, contract, on-demand)
+- faqs
+- catalog (procurement categories)
+- procSteps (requirement, quote, sourcing, delivery)
+- principles (about page)
+- projects (the full list; each needs slug, category, title, body, image)
+- filters: All, Relocation, Procurement, Setup, Support
+- caseStudy: older draft object. The live case page uses the projects list, not these stats.
+
+To add a project:
+add an object to projects in content.ts with a unique slug.
+The URL becomes /projects/that-slug.
+Category must be one of: Relocation, Procurement, Setup, Support.
+
+
+9. CURRENT PAGE CONTENT (SHORT)
+-------------------------------
+Home
+- Headline: "IT that shows up when the office needs it."
+- Four services, a short about block, three recent jobs, a contact form.
+
+Services
+- Headline: "What we actually do."
+- Six services, three ways of working, FAQ accordion.
+
+Procurement
+- Headline: "Order the machines. We check them first."
+- Six catalog groups, four steps, quote form.
+
+About
+- Headline: "We work from Chevalier House."
+- Address, principles, form, terms. Terms text says to confirm legal wording.
+
+Partners
+- Headline: "Who we work with."
+- MSP Professionals, plus Blaze Consultancy marked [CONFIRM].
+- Referral form.
+
+Projects
+- Headline: "Jobs we can talk about."
+- Filter buttons, list of jobs.
+
+Project detail
+- Title and body from the project data, two photos, link to book a site visit.
+- Larger photo opens in a dialog. Escape or Close dismisses it.
+
+Contact
+- Headline: "Call or write."
+- Phone, email, office, form.
+
+404
+- Headline: "This page is not here."
+
+
+10. CONTACT FORM
+----------------
+All forms post JSON to POST /api/contact.
+Fields: name, email, message.
+Validation:
+- name: 2 to 80 characters
+- email: must look like an email, max 120 characters
+- message: 10 to 2000 characters
+Success: { ok: true }
+Failure: { ok: false, errors: { field: message } } with HTTP 400
+The form shows loading, success, and error text.
+Email is NOT sent yet. See the TODO in src/app/api/contact/route.ts.
+Connect a mail provider before launch.
+
+
+11. IMAGES
+----------
+public/images/home
+public/images/about
+public/images/services
+public/images/procurement
+public/images/projects
+public/images/case-study
+
+These were copied from the Stitch export. They are not real photos of the company.
+Replace them and keep the same path, or change the image path in the page or data file.
+
+
+12. WHAT TO FIX BEFORE A REAL LAUNCH
+------------------------------------
+- Confirm or remove every [CONFIRM] line
+- Replace placeholder photos
+- Connect email in /api/contact
+- Set NEXT_PUBLIC_SITE_URL to the real domain
+- Confirm office hours (footer currently says [CONFIRM] weekdays 9:00–18:00 HKT)
+- Have a lawyer check the terms on /about-us#terms
+- The README still says dark is the default and port 3000. That is out of date.
+  Light is the default. The running server in this session is port 3456.

@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+.light {
+  --bg: #f5f7fb;
+  --surface: #f5f7fb;
+  --surface-1: #ffffff;
+  --surface-2: #e8eef8;
+  --border: #d5deec;
+  --border-soft: #c5d0e4;
+  --text: #16315f;
+  --muted: #5c6d88;
+  --accent: #1e4e9c;
+  --on-accent: #f5f7fb;
+  --accent-container: #e3ebf8;
+  --on-accent-container: #1e4e9c;
+  --mark: #c2186a;
+  --amber: #c2186a;
+  --on-amber: #f5f7fb;
+  --amber-container: #f8e4ee;
+  --on-amber-container: #8a1250;
+  --error: #9b2340;
+  --on-error: #f5f7fb;
+  --whatsapp: #1f6b45;
+  --card-shadow: none;
+  --nav-bg: #f5f7fb;
+}
+
+.dark {
+  --bg: #10192b;
+  --surface: #10192b;
+  --surface-1: #172338;
+  --surface-2: #1e2d48;
+  --border: #2c3d5c;
+  --border-soft: #243452;
+  --text: #f3f6fb;
+  --muted: #a9b7cc;
+  --accent: #8eb0ea;
+  --on-accent: #10192b;
+  --accent-container: #1c3054;
+  --on-accent-container: #d6e4fa;
+  --mark: #f08ab8;
+  --amber: #f08ab8;
+  --on-amber: #10192b;
+  --amber-container: #3a2030;
+  --on-amber-container: #f8d5e6;
+  --error: #f0a0b4;
+  --on-error: #10192b;
+  --whatsapp: #8fbfa4;
+  --card-shadow: none;
+  --nav-bg: #10192b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-mark: var(--mark);
+  --color-on-accent: var(--on-accent);
+  --color-accent-foreground: var(--on-accent);
+  --color-alt: var(--surface-1);
+  --color-accent-container: var(--accent-container);
+  --color-on-accent-container: var(--on-accent-container);
+  --color-amber: var(--amber);
+  --color-on-amber: var(--on-amber);
+  --color-amber-container: var(--amber-container);
+  --color-on-amber-container: var(--on-amber-container);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-whatsapp: var(--whatsapp);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-dm);
+  --font-label: var(--font-jetbrains);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-dm), sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 200ms ease;
+}
+
+.link-underline:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .link-underline { transition: none; }
 }
