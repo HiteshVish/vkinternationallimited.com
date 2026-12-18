@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 import { catalog, procSteps } from "@/data/content";
+import { breadcrumbSchema, serviceSchema, webPageSchema } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Procurement",
-  description: "Hardware quoted, checked, and delivered to Hong Kong desks.",
-  openGraph: { title: "Procurement", description: "Hardware quoted before we order." },
-};
+const title = "IT Hardware Procurement in Hong Kong";
+const description = "VK International Limited sources, checks, and delivers laptops, servers, and network gear for offices in Tsim Sha Tsui and across Hong Kong.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/procurement" });
 
 export default function ProcurementPage() {
   return (
     <main className="mx-auto max-w-[1200px] px-5 py-14 lg:px-8">
+      <JsonLd data={webPageSchema("/procurement", title, description)} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Procurement", path: "/procurement" }])} />
+      <JsonLd data={serviceSchema(title, description)} />
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Procurement", path: "/procurement" }]} />
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="font-[family-name:var(--font-jetbrains)] text-[12px] uppercase tracking-[0.08em] text-muted">Procurement</p>

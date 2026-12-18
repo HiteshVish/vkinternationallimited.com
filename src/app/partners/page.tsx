@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 import { logos } from "@/data/site";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Partners",
-  description: "MSP Professionals in India handles remote support with the Hong Kong desk.",
-  openGraph: { title: "Partners", description: "The India associate and how to work with us." },
-};
+const title = "IT Partners and MSP Professionals";
+const description = "VK International Limited works with MSP Professionals in Kishtwar, India, on remote IT support for offices in Hong Kong. Phone +91 8716917956.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/partners" });
 
 export default function PartnersPage() {
   return (
     <main className="mx-auto max-w-[1200px] px-5 py-14 lg:px-8">
+      <JsonLd data={webPageSchema("/partners", title, description)} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Partners", path: "/partners" }])} />
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Partners", path: "/partners" }]} />
       <h1 className="max-w-3xl font-[family-name:var(--font-fraunces)] text-[44px] leading-[1.05] lg:text-[64px]">Who we work with.</h1>
       <p className="mt-5 max-w-xl text-[18px] leading-7 text-muted">MSP Professionals is our associate in India. They take remote infrastructure work. Hong Kong engineers still visit the office.</p>
       <ul className="mt-12 divide-y divide-border border-y border-border">

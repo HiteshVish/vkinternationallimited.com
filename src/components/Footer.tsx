@@ -11,7 +11,7 @@ export function Footer() {
           <p className="mt-3 max-w-sm text-[15px] leading-6 text-muted">Hardware, onsite support, and office moves for Hong Kong companies.</p>
         </div>
         <div className="text-[15px] leading-7 text-muted lg:col-span-4">
-          <p className="text-text">{contact.address}</p>
+          <p className="text-text"><a className="link-underline" href={contact.maps}>VK International Limited, {contact.address}</a></p>
           <p className="mt-2 tabular-nums"><a className="link-underline text-accent" href={contact.phoneHref}>{contact.phone}</a></p>
           <p><a className="link-underline text-accent" href={`mailto:${contact.email}`}>{contact.email}</a></p>
           <p className="mt-3">Hours: [CONFIRM] weekdays, 9:00–18:00 HKT</p>
@@ -20,6 +20,7 @@ export function Footer() {
           <Link href="/services" className="link-underline text-muted">Services</Link>
           <Link href="/procurement" className="link-underline text-muted">Procurement</Link>
           <Link href="/projects" className="link-underline text-muted">Projects</Link>
+          <Link href="/hong-kong-it-support" className="link-underline text-muted">Hong Kong IT support</Link>
           <Link href="/about-us#terms" className="link-underline text-muted">Terms</Link>
         </div>
       </div>

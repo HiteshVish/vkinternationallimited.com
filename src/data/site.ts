@@ -18,12 +18,15 @@ export const contact = {
   phoneHref: "tel:+85254283764",
   whatsapp: "https://wa.me/85254283764",
   email: "support@vkinternationallimited.com",
-  address: "Unit 308, 3/F, Chevalier House, 45-51 Chatham Road South, Tsim Sha Tsui, Hong Kong",
+  address: "Unit 308, 3/F, Chevalier House, 45-51 Chatham Road South, Tsim Sha Tsui, Kowloon, Hong Kong",
+  maps: "https://www.google.com/maps/search/?api=1&query=Unit+308+3+F+Chevalier+House+45-51+Chatham+Road+South+Tsim+Sha+Tsui+Kowloon+Hong+Kong",
+  indiaPhone: "+91 8716917956",
+  indiaPhoneHref: "tel:+918716917956",
   district: "Tsim Sha Tsui, HK",
 };
 
 export const logos = [
-  { name: "MSP Professionals", note: "Associate in India for remote IT support." },
+  { name: "MSP Professionals", note: "Associate in Kishtwar, Jammu and Kashmir, India. Remote IT support. Phone +91 8716917956." },
   { name: "[CONFIRM] Blaze Consultancy", note: "Named in an earlier draft. Confirm before publishing." },
 ] as const;
 

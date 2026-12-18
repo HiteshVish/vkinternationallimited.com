@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Office relocations, IT setups and hardware rollouts delivered on time.",
-  openGraph: { title: "Projects", description: "Work we're proud of." },
-};
+export const metadata: Metadata = pageMeta({
+  title: "IT Projects and Office Moves in Hong Kong",
+  description: "Office IT relocations, hardware rollouts, and support jobs by VK International Limited in Tsim Sha Tsui. Unconfirmed client names are marked.",
+  path: "/projects",
+});
 
 export default function ProjectsLayout({ children }: { children: React.ReactNode }) {
   return children;

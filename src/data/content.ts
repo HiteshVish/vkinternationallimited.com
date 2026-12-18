@@ -14,10 +14,14 @@ export const models = [
 ];
 
 export const faqs = [
-  { q: "How fast can you respond in Hong Kong?", a: "Remote tickets are triaged the same business day. Onsite visits in Kowloon and Hong Kong Island are scheduled against the SLA on your contract." },
-  { q: "Do you supply hardware as well as install it?", a: "Yes. We source, image, deliver, and rack equipment, then stay on for support if you want a contract." },
-  { q: "Can you move an office over a weekend?", a: "Yes. We pre-stage cabling and assets, then cut over overnight so desks are live before the next business morning." },
-  { q: "Is the first consultation free?", a: "Yes. The first scoping call and site survey recommendation are free." },
+  { q: "What IT services does VK International offer in Hong Kong?", a: "VK International Limited, in Tsim Sha Tsui, buys IT hardware, gives remote and onsite support, moves office IT, and can put those jobs on a maintenance contract. Office supplies such as stationery, toners, and furniture can be ordered with the hardware." },
+  { q: "Where is the office?", a: "Unit 308, 3/F, Chevalier House, 45-51 Chatham Road South, Tsim Sha Tsui, Kowloon, Hong Kong." },
+  { q: "How do I contact the desk?", a: "Call or WhatsApp +852 5428 3764, or email support@vkinternationallimited.com." },
+  { q: "Do you support offices outside Tsim Sha Tsui?", a: "Yes. The desk is in Tsim Sha Tsui. Onsite work covers Kowloon, Hong Kong Island, and the New Territories. Remote support can also go through the associate MSP Professionals in Kishtwar, India." },
+  { q: "Do you supply hardware as well as install it?", a: "Yes. We source, image, deliver, and install equipment, then stay on for support if you want a contract." },
+  { q: "Can you move an office IT setup?", a: "Yes. We label equipment, move it, and reconnect desks and the network. The timing depends on the size of the office and is agreed before the move." },
+  { q: "Who is MSP Professionals?", a: "MSP Professionals is the associate in Kishtwar, Jammu and Kashmir, India. Their phone is +91 8716917956. They take remote IT work with the Hong Kong team." },
+  { q: "What are the opening hours?", a: "Opening hours are [CONFIRM]. Call +852 5428 3764 to ask when someone is at the desk." },
 ];
 
 export const catalog = [

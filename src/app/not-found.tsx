@@ -3,7 +3,8 @@ import { Button } from "@/components/Button";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "That address is not on this site.",
+  description: "That address is not on the VK International Limited site.",
+  robots: { index: false, follow: false },
 };
 
 export default function NotFound() {

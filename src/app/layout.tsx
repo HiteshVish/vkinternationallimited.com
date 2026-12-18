@@ -6,33 +6,44 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { PageFade } from "@/components/PageFade";
+import { Analytics } from "@/components/Analytics";
+import { JsonLd } from "@/components/JsonLd";
+import { organizationSchema, webSiteSchema } from "@/lib/schema";
+import { isProduction, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm" });
-const fraunces = Fraunces({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-fraunces" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-jetbrains" });
+const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm", display: "swap" });
+const fraunces = Fraunces({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-fraunces", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-jetbrains", display: "swap" });
 
 const description =
   "Hong Kong IT hardware procurement, remote and onsite support, office relocations, and maintenance contracts.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "VK International Limited",
-    template: "%s · VK International Limited",
+    default: "IT Solutions & IT Support in Hong Kong",
+    template: "%s | VK International Limited",
   },
   description,
+  applicationName: SITE_NAME,
+  robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: "website",
-    siteName: "VK International Limited",
-    title: "VK International Limited",
+    locale: "en_HK",
+    siteName: SITE_NAME,
+    title: "IT Solutions & IT Support in Hong Kong",
     description,
-    images: [{ url: "/images/home/image_1.png", alt: "Hong Kong skyline at dusk" }],
+  },
+  twitter: { card: "summary_large_image" },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${dm.variable} ${fraunces.variable} ${jetbrains.variable} light`} suppressHydrationWarning>
+    <html lang="en-HK" className={`${dm.variable} ${fraunces.variable} ${jetbrains.variable} light`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -47,6 +58,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <PageFade>{children}</PageFade>
           <Footer />
           <FloatingWhatsApp />
+          <Analytics />
+          <JsonLd data={organizationSchema()} />
+          <JsonLd data={webSiteSchema()} />
         </Providers>
       </body>
     </html>

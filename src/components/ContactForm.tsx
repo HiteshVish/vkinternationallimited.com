@@ -35,6 +35,7 @@ export function ContactForm() {
         return;
       }
       setStatus("success");
+      if (typeof window.gtag === "function") window.gtag("event", "contact_form_submit", { form: "contact" });
       event.currentTarget.reset();
     } catch {
       setFormError("Network error. Check your connection and try again.");

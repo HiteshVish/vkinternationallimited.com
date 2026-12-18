@@ -3,20 +3,23 @@ import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMeta } from "@/lib/seo";
+import { webPageSchema } from "@/lib/schema";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
 import { HeroFrame } from "@/components/HeroFrame";
 import { contact, featuredProjects, hero, homeServices } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "IT for Hong Kong offices",
-  description: "VK International buys hardware, supports desks, and moves office IT from Unit 308, Chevalier House, Tsim Sha Tsui.",
-  openGraph: { title: "IT for Hong Kong offices", description: "Hardware, support, and office moves from Tsim Sha Tsui." },
-};
+const homeTitle = "IT Solutions & IT Support in Hong Kong";
+const homeDescription = "VK International Limited buys IT hardware, supports offices, and moves office IT from Chevalier House, Tsim Sha Tsui, Kowloon, Hong Kong. Call +852 5428 3764.";
+
+export const metadata: Metadata = pageMeta({ title: homeTitle, description: homeDescription, path: "/" });
 
 export default function HomePage() {
   return (
     <main>
+      <JsonLd data={webPageSchema("/", homeTitle, homeDescription)} />
       <section className="mx-auto grid max-w-[1360px] items-center gap-10 px-6 py-16 lg:grid-cols-12 lg:gap-14 lg:px-10 lg:py-24">
         <div className="lg:col-span-7">
           <p className="font-[family-name:var(--font-jetbrains)] text-[12px] uppercase tracking-[0.08em] text-mark">{hero.eyebrow}</p>

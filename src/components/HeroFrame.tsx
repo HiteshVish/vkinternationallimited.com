@@ -18,7 +18,7 @@ export function HeroFrame() {
         width={960}
         height={660}
         priority
-        className="aspect-[16/11] w-full object-cover"
+        className="aspect-[16/11] w-full object-cover" sizes="(min-width: 1024px) 40vw, 100vw"
       />
     </motion.div>
   );

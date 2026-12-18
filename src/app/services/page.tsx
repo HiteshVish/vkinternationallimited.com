@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
-import { Accordion } from "@/components/Accordion";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
+import { FaqList } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
 import { faqs, models, services } from "@/data/content";
+import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Support, hardware, maintenance contracts, and office setup from Tsim Sha Tsui.",
-  openGraph: { title: "Services", description: "Support, hardware, and office setup." },
-};
+const title = "IT Support, Maintenance & Office IT Services in Hong Kong";
+const description = "Remote and onsite IT support, maintenance contracts, office relocation, and hardware setup from VK International Limited in Tsim Sha Tsui, Hong Kong.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/services" });
 
 export default function ServicesPage() {
   return (
     <main className="mx-auto max-w-[1200px] px-5 py-14 lg:px-8">
+      <JsonLd data={webPageSchema("/services", title, description)} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
+      <JsonLd data={faqSchema(faqs)} />
+      {services.map((item) => <JsonLd key={item.title} data={serviceSchema(item.title, item.body)} />)}
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
       <p className="font-[family-name:var(--font-jetbrains)] text-[12px] uppercase tracking-[0.08em] text-muted">Services</p>
-      <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-fraunces)] text-[44px] leading-[1.05] lg:text-[64px]">What we actually do.</h1>
-      <p className="mt-5 max-w-xl text-[18px] leading-7 text-muted">Hardware, helpdesk, and the person who comes to the office when remote support is not enough.</p>
+      <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-fraunces)] text-[44px] leading-[1.05] lg:text-[64px]">IT support and office IT services in Hong Kong</h1>
+      <p className="mt-5 max-w-3xl text-[18px] leading-7 text-muted">VK International Limited, in Tsim Sha Tsui, provides IT hardware, remote and onsite support, office relocation, and maintenance contracts for offices in Hong Kong.</p>
       <ul className="mt-12 divide-y divide-border border-y border-border">
         {services.map((item) => (
           <li key={item.title} className="grid gap-2 py-6 lg:grid-cols-12">
@@ -33,7 +41,7 @@ export default function ServicesPage() {
       </section>
       <section className="mt-16">
         <h2 className="font-[family-name:var(--font-fraunces)] text-[32px]">Questions we get</h2>
-        <Accordion items={faqs} />
+        <FaqList items={faqs} />
       </section>
       <div className="mt-16"><CtaBand /></div>
     </main>
