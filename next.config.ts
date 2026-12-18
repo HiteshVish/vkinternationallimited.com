@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     const rules: { source: string; destination: string; permanent: boolean; has?: { type: "host"; value: string }[] }[] = [
       // [CONFIRM] previous-site paths. Example: { source: "/old-path", destination: "/services", permanent: true },
     ];
-    if (process.env.VERCEL_ENV === "production" || process.env.ENABLE_VERCEL_REDIRECT === "true") {
+    if (process.env.ENABLE_VERCEL_REDIRECT === "true") {
       rules.push({
         source: "/:path*",
         destination: "https://www.vkinternationallimited.com/:path*",

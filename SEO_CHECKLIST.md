@@ -54,7 +54,7 @@
 - Sitemap `lastModified` uses 2026-12-18 or the content date, not the build clock
 - Page fade is CSS. The below-fold homepage reveal loads in a separate chunk
 - GA4 also records outbound clicks and scroll depth on service pages. Clarity loads only if `NEXT_PUBLIC_CLARITY_ID` is set
-- Production `*.vercel.app` hosts redirect to the primary domain. Other hosts stay noindex. Old URLs are an empty list until you confirm them
+- The `*.vercel.app` redirect to the primary domain runs only when `ENABLE_VERCEL_REDIRECT=true`. Indexing runs only when `VERCEL_ENV=production` and `ALLOW_INDEXING=true`. Both stay off during review. Set both on launch. Old URLs are an empty list until you confirm them
 
 ## Off-site (not coded)
 - Google Business Profile: category IT services or computer support, then verify the Chevalier House address

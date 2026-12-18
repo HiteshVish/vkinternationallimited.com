@@ -9,7 +9,9 @@ export const SITE_URL =
     ? "http://localhost:3000"
     : "https://www.vkinternationallimited.com");
 
-export const isProduction = process.env.VERCEL_ENV === "production";
+// Search engines may index only when this is a Vercel production deploy AND ALLOW_INDEXING=true.
+// Leave ALLOW_INDEXING unset while the site is under review so it stays noindex.
+export const isProduction = process.env.VERCEL_ENV === "production" && process.env.ALLOW_INDEXING === "true";
 
 export const business = {
   name: SITE_NAME,
