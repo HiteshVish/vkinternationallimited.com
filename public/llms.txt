@@ -1,8 +1,8 @@
 # VK International Limited
 
-> IT hardware procurement, remote and onsite IT support, office IT relocation, maintenance contracts, and office supplies. Based in Tsim Sha Tsui, Kowloon, Hong Kong.
+> IT hardware procurement, remote and onsite IT support, office IT relocation, maintenance contracts, and office supplies. Based in Tuen Mun, Hong Kong.
 
-VK International Limited (short name: VK International) is an IT company at Unit 308, 3/F, Chevalier House, 45-51 Chatham Road South, Tsim Sha Tsui, Kowloon, Hong Kong. Phone and WhatsApp: +852 5428 3764. Email: support@vkinternationallimited.com. The associate in India is MSP Professionals, Kishtwar, Jammu and Kashmir, +91 8716917956.
+VK International Limited (short name: VK International) is an IT company at Unit 212, 2/F, Kin Wing Commercial Building, 24-30 Kin Wing Street, Tuen Mun, Hong Kong. Phone and WhatsApp: +852 5428 3764. Email: support@vkinternationallimited.com. The associate in India is MSP Professionals, Kishtwar, Jammu and Kashmir, +91 8716917956.
 
 Primary market: Hong Kong, including Kowloon, Tsim Sha Tsui, Hong Kong Island, and the New Territories. Language of this site: English (en-HK).
 
@@ -16,7 +16,7 @@ Primary market: Hong Kong, including Kowloon, Tsim Sha Tsui, Hong Kong Island, a
 - [About](https://www.vkinternationallimited.com/about-us): Company, address, and terms
 - [Contact](https://www.vkinternationallimited.com/contact): Phone, email, WhatsApp, and the office
 - [Hong Kong IT support](https://www.vkinternationallimited.com/hong-kong-it-support): How support works across Hong Kong
-- [Tsim Sha Tsui IT support](https://www.vkinternationallimited.com/tsim-sha-tsui-it-support): Support from the Chevalier House desk
+- [Tsim Sha Tsui IT support](https://www.vkinternationallimited.com/tsim-sha-tsui-it-support): Support for Tsim Sha Tsui offices from our Tuen Mun desk
 - [Kowloon IT support](https://www.vkinternationallimited.com/kowloon-it-support): Onsite and remote support in Kowloon
 - [India associate](https://www.vkinternationallimited.com/india-it-support): MSP Professionals in Kishtwar
 - [Hardware procurement](https://www.vkinternationallimited.com/services/it-hardware-procurement): Quote, buy, and deliver IT hardware

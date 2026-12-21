@@ -2,14 +2,18 @@
 
 :root,
 .light {
-  --bg: #f5f7fb;
-  --surface: #f5f7fb;
-  --surface-1: #ffffff;
-  --surface-2: #e8eef8;
-  --border: #d5deec;
-  --border-soft: #c5d0e4;
+  --bg: #f0edf5;
+  --surface: #f0edf5;
+  --surface-1: #faf8fc;
+  --surface-2: #e5dfef;
+  --border: #c9bce0;
+  --border-soft: #dbd2ec;
+  --separator: #a88cd6;
+  --separator-strong: #8e6dc7;
+  --logo-bg: #ebe7f2;
+  --logo-shadow: 0 8px 22px -6px rgba(102, 70, 152, 0.28), 0 0 0 2px #cbbbe8;
   --text: #16315f;
-  --muted: #5c6d88;
+  --muted: #585b7a;
   --accent: #1e4e9c;
   --on-accent: #f5f7fb;
   --accent-container: #e3ebf8;
@@ -22,19 +26,23 @@
   --error: #9b2340;
   --on-error: #f5f7fb;
   --whatsapp: #1f6b45;
-  --card-shadow: none;
-  --nav-bg: #f5f7fb;
+  --card-shadow: 0 8px 24px -12px rgba(92, 62, 138, 0.16);
+  --nav-bg: #f0edf5;
 }
 
 .dark {
-  --bg: #10192b;
-  --surface: #10192b;
-  --surface-1: #172338;
-  --surface-2: #1e2d48;
-  --border: #2c3d5c;
-  --border-soft: #243452;
+  --bg: #141224;
+  --surface: #141224;
+  --surface-1: #1d1a33;
+  --surface-2: #272344;
+  --border: #42386b;
+  --border-soft: #332b54;
+  --separator: #a98ee0;
+  --separator-strong: #c0aaf0;
+  --logo-bg: #262140;
+  --logo-shadow: 0 10px 26px -6px rgba(169, 142, 224, 0.35), 0 0 0 2px #735aa8;
   --text: #f3f6fb;
-  --muted: #a9b7cc;
+  --muted: #b1aec9;
   --accent: #8eb0ea;
   --on-accent: #10192b;
   --accent-container: #1c3054;
@@ -47,8 +55,8 @@
   --error: #f0a0b4;
   --on-error: #10192b;
   --whatsapp: #8fbfa4;
-  --card-shadow: none;
-  --nav-bg: #10192b;
+  --card-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+  --nav-bg: #141224;
 }
 
 @theme inline {
@@ -58,6 +66,8 @@
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
   --color-border-soft: var(--border-soft);
+  --color-separator: var(--separator);
+  --color-separator-strong: var(--separator-strong);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -113,6 +123,24 @@ textarea:focus-visible {
 }
 
 .link-underline:hover { background-size: 100% 1px; }
+
+.logo-badge {
+  background: var(--logo-bg);
+  box-shadow: var(--logo-shadow);
+}
+
+.section-sep {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--separator) 55%, transparent),
+    var(--separator-strong) 25%,
+    var(--separator) 50%,
+    var(--separator-strong) 75%,
+    color-mix(in srgb, var(--separator) 55%, transparent)
+  );
+}
 
 .page-enter { animation: page-enter 200ms ease-out; }
 @keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }

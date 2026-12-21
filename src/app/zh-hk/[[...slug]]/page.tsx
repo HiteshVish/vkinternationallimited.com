@@ -12,11 +12,11 @@ import { articleSchema, breadcrumbSchema, faqSchema, serviceSchema, webPageSchem
 import { pageMeta } from "@/lib/seo";
 
 const pages: Record<string, { title: string; description: string }> = {
-  "": { title: "香港資訊科技支援及硬件", description: "VK International Limited 在尖沙咀提供硬件採購、遙距及到場支援、辦公室搬遷及保養合約。電話 +852 5428 3764。" },
-  services: { title: "香港資訊科技服務", description: "尖沙咀 VK International Limited 的硬件、支援、搬遷、保養、辦公室用品及項目外判。" },
+  "": { title: "香港資訊科技支援及硬件", description: "VK International Limited 在屯門提供硬件採購、遙距及到場支援、辦公室搬遷及保養合約。電話 +852 5428 3764。" },
+  services: { title: "香港資訊科技服務", description: "屯門 VK International Limited 的硬件、支援、搬遷、保養、辦公室用品及項目外判。" },
   blog: { title: "香港辦公室指南", description: "VK International Limited 撰寫的搬遷、保養合約、支援及硬件說明。這些不是報價。" },
-  contact: { title: "聯絡尖沙咀辦事處", description: "致電或 WhatsApp +852 5428 3764，或電郵 support@vkinternationallimited.com。Chevalier House 308 室，尖沙咀。" },
-  "about-us": { title: "關於 VK International", description: "VK International Limited 是尖沙咀 Chevalier House 的資訊科技公司。印度伙伴是 MSP Professionals。" },
+  contact: { title: "聯絡屯門辦事處", description: "致電或 WhatsApp +852 5428 3764，或電郵 support@vkinternationallimited.com。Unit 212, 2/F, Kin Wing Commercial Building, 24-30 Kin Wing Street, Tuen Mun, Hong Kong。" },
+  "about-us": { title: "關於 VK International", description: "VK International Limited 是屯門 Kin Wing Commercial Building 的資訊科技公司。印度伙伴是 MSP Professionals。" },
   privacy: { title: "私隱", description: "VK International Limited 如何處理你在表格留下的姓名、電郵及訊息。保留期限屬 [CONFIRM]。" },
   terms: { title: "條款", description: "本網站的頁面是說明。工作在你接受書面報價後開始。正式法律用字屬 [CONFIRM]。" },
 };
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     ? { title: service.zhTitle, description: service.zhDescription }
     : post
       ? { title: post.zhTitle, description: post.zhDescription }
-      : pages[key] ?? (key ? { title: "VK International", description: "尖沙咀 VK International Limited 的中文頁面。" } : pages[""]);
+      : pages[key] ?? (key ? { title: "VK International", description: "屯門 VK International Limited 的中文頁面。" } : pages[""]);
   if (!service && !post && key && !pages[key] && !["procurement", "projects", "partners", "hong-kong-it-support", "tsim-sha-tsui-it-support", "kowloon-it-support", "india-it-support"].includes(key)) {
     return { title: "找不到頁面", robots: { index: false, follow: false } };
   }
@@ -61,7 +61,7 @@ export default async function ZhPage({ params }: { params: Promise<{ slug?: stri
   const service = key.startsWith("services/") ? getService(key.slice(9)) : undefined;
   const post = key.startsWith("blog/") ? getPost(key.slice(5)) : undefined;
   const title = service?.zhTitle ?? post?.zhTitle ?? pages[key]?.title ?? "VK International";
-  const description = service?.zhDescription ?? post?.zhDescription ?? pages[key]?.description ?? "尖沙咀 VK International Limited。";
+  const description = service?.zhDescription ?? post?.zhDescription ?? pages[key]?.description ?? "屯門 VK International Limited。";
   return (
     <main className="mx-auto max-w-[1200px] px-5 py-14 lg:px-8">
       <JsonLd data={webPageSchema(path, title, description, "zh-HK")} />

@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "IT Projects and Office Moves in Hong Kong",
-  description: "Office IT relocations, hardware rollouts, and support jobs by VK International Limited in Tsim Sha Tsui. Unconfirmed client names are marked.",
+  description: "Office IT relocations, hardware rollouts, and support jobs by VK International Limited in Tuen Mun, Hong Kong. Unconfirmed client names are marked.",
   path: "/projects",
 });
 

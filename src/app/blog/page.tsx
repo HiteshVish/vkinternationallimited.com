@@ -19,7 +19,7 @@ export default function BlogIndex() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Guides", path: "/blog" }])} />
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Guides", path: "/blog" }]} />
       <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-fraunces)] text-[42px] leading-[1.05] lg:text-[56px]">Guides for Hong Kong offices</h1>
-      <p className="mt-5 max-w-3xl text-[18px] leading-7 text-muted">VK International Limited writes these notes from the desk in Tsim Sha Tsui. They explain how we approach a job. They are not quotes.</p>
+      <p className="mt-5 max-w-3xl text-[18px] leading-7 text-muted">VK International Limited writes these notes from the desk in Tuen Mun. They explain how we approach a job. They are not quotes.</p>
       <ul className="mt-12 divide-y divide-border border-y border-border">
         {posts.map((post) => (
           <li key={post.slug} className="py-6">

@@ -5,7 +5,7 @@ import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
 const title = "Terms of use";
-const description = "How to read quotes and pages from VK International Limited, Tsim Sha Tsui. Legal wording is not final until counsel confirms it.";
+const description = "How to read quotes and pages from VK International Limited, Tuen Mun. Legal wording is not final until counsel confirms it.";
 
 export const metadata: Metadata = pageMeta({ title, description, path: "/terms" });
 

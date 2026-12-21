@@ -20,16 +20,16 @@ export const business = {
   phone: "+852 5428 3764",
   phoneHref: "tel:+85254283764",
   whatsapp: "https://wa.me/85254283764",
-  street: "Unit 308, 3/F, Chevalier House, 45-51 Chatham Road South",
-  locality: "Tsim Sha Tsui",
-  region: "Kowloon",
+  street: "Unit 212, 2/F, Kin Wing Commercial Building, 24-30 Kin Wing Street",
+  locality: "Tuen Mun",
+  region: "New Territories",
   country: "Hong Kong",
   addressCountry: "HK",
   fullAddress:
-    "Unit 308, 3/F, Chevalier House, 45-51 Chatham Road South, Tsim Sha Tsui, Kowloon, Hong Kong",
-  maps: "https://www.google.com/maps/search/?api=1&query=Unit+308+3+F+Chevalier+House+45-51+Chatham+Road+South+Tsim+Sha+Tsui+Kowloon+Hong+Kong",
+    "Unit 212, 2/F, Kin Wing Commercial Building, 24-30 Kin Wing Street, Tuen Mun, Hong Kong",
+  maps: "https://www.google.com/maps/search/?api=1&query=Unit+212+2%2FF+Kin+Wing+Commercial+Building+24-30+Kin+Wing+Street+Tuen+Mun+Hong+Kong",
   mapsEmbed:
-    "https://maps.google.com/maps?q=Unit%20308%203%2FF%20Chevalier%20House%2045-51%20Chatham%20Road%20South%20Tsim%20Sha%20Tsui&z=16&output=embed",
+    "https://maps.google.com/maps?q=Unit%20212%202%2FF%20Kin%20Wing%20Commercial%20Building%2024-30%20Kin%20Wing%20Street%20Tuen%20Mun%20Hong%20Kong&z=16&output=embed",
   india: {
     name: "MSP Professionals",
     place: "Kishtwar, Jammu and Kashmir, India",

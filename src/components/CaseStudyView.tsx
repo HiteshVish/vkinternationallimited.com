@@ -26,12 +26,10 @@ export function CaseStudyView({ slug }: { slug: string }) {
       <p className="mt-5 max-w-2xl text-[18px] leading-7 text-muted">{project.body} Figures from the draft are marked [CONFIRM].</p>
       <div className="mt-10 grid gap-4 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          {/* TODO: Replace with a real before photo from this job. */}
-          <Image src={project.image} alt={`Placeholder photo for ${project.title}`} width={1200} height={720} className="h-[420px] w-full object-cover" />
+          <Image src={project.image} alt={project.title} width={1200} height={720} className="h-[420px] w-full object-cover" />
         </div>
         <div className="lg:col-span-4 lg:pt-16">
-          {/* TODO: Replace with a real detail photo from this job. */}
-          <Image src="/images/home/image_5.png" alt="Placeholder detail photograph" width={600} height={800} className="h-[280px] w-full object-cover" />
+          <Image src="/images/home/image_5.jpg" alt="Commissioned office workstation with monitor, laptop dock, desk phone, Ethernet port, and printer" width={600} height={800} className="h-[280px] w-full object-cover" />
           <button type="button" className="link-underline mt-4 text-[15px] text-accent" onClick={() => setOpen(true)}>View larger</button>
         </div>
       </div>

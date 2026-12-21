@@ -8,6 +8,7 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { PageFade } from "@/components/PageFade";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
+import { CursorTrail } from "@/components/CursorTrail";
 import { organizationSchema, webSiteSchema } from "@/lib/schema";
 import { isProduction, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { headers } from "next/headers";
@@ -60,6 +61,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <PageFade>{children}</PageFade>
           <Footer />
           <FloatingWhatsApp />
+          <CursorTrail />
           <Analytics />
           <JsonLd data={organizationSchema()} />
           <JsonLd data={webSiteSchema()} />
