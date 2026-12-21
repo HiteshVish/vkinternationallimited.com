@@ -55,11 +55,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         />
       </head>
       <body className="antialiased bg-background text-text">
-        <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">Skip to content</a>
+        <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">{lang === "zh-HK" ? "跳至內容" : "Skip to content"}</a>
         <Providers>
-          <Navbar />
+          <Navbar locale={lang} />
           <PageFade>{children}</PageFade>
-          <Footer />
+          <Footer locale={lang} />
           <FloatingWhatsApp />
           <CursorTrail />
           <Analytics />
