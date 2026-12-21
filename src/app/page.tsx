@@ -318,7 +318,7 @@ export default function HomePage() {
                 {contact.phone}
               </a>
               <a className="link-underline text-[#d9ccf7]" href={`mailto:${contact.email}`}>
-                {contact.email}
+                <span className="break-all sm:break-normal">{contact.email}</span>
               </a>
             </p>
           </div>

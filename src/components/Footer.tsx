@@ -24,7 +24,7 @@ export function Footer({ locale }: { locale: SiteLocale }) {
         <div className="text-[15px] leading-7 text-muted lg:col-span-4">
           <p className="text-text"><a className="link-underline" href={contact.maps}>VK International Limited, {contact.address}</a></p>
           <p className="mt-2 tabular-nums"><a className="link-underline text-accent" href={contact.phoneHref}>{contact.phone}</a></p>
-          <p><a className="link-underline text-accent" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+          <p><a className="link-underline break-all text-accent sm:break-normal" href={`mailto:${contact.email}`}>{contact.email}</a></p>
         </div>
         <div className="flex flex-col gap-2 text-[15px] lg:col-span-3">
           {links.map((link) => (

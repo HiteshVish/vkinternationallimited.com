@@ -47,7 +47,7 @@ export function Navbar({ locale }: { locale: SiteLocale }) {
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-3 py-2.5 sm:gap-6 sm:px-6 sm:py-3.5 lg:px-10">
           <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
             <Image src="/images/logo.png" alt="" width={48} height={48} className="logo-badge h-9 w-9 shrink-0 rounded-full object-cover sm:h-11 sm:w-11" />
-            <span className="font-[family-name:var(--font-fraunces)] text-[14px] font-medium leading-tight tracking-[-0.02em] text-text sm:text-[18px] sm:leading-none">
+            <span className="font-[family-name:var(--font-fraunces)] text-[14px] font-medium leading-tight tracking-[-0.02em] text-text sm:whitespace-nowrap sm:text-[18px] sm:leading-none">
               VK International<span className="hidden sm:inline"> Limited</span>
             </span>
           </Link>
@@ -56,7 +56,7 @@ export function Navbar({ locale }: { locale: SiteLocale }) {
               <Link
                 key={item.href}
                 href={localizedPath(item.href, locale)}
-                className={`link-underline text-[15px] font-medium transition-colors ${path === localizedPath(item.href, locale) ? "text-accent" : "text-muted hover:text-text"}`}
+                className={`link-underline whitespace-nowrap text-[15px] font-medium transition-colors ${path === localizedPath(item.href, locale) ? "text-accent" : "text-muted hover:text-text"}`}
               >
                 {zh ? chineseNav[item.label] : item.label}
               </Link>
@@ -67,8 +67,8 @@ export function Navbar({ locale }: { locale: SiteLocale }) {
             <button type="button" onClick={() => setTheme(dark ? "light" : "dark")} className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-border bg-background text-text transition-colors hover:border-separator" aria-label={mounted ? (dark ? (zh ? "切換至淺色模式" : "Switch to light theme") : (zh ? "切換至深色模式" : "Switch to dark theme")) : (zh ? "切換主題" : "Toggle theme")}>
               {dark ? <Sun className="h-4 w-4" strokeWidth={1.6} aria-hidden /> : <Moon className="h-4 w-4" strokeWidth={1.6} aria-hidden />}
             </button>
-            <a href={contact.phoneHref} className="link-underline hidden whitespace-nowrap text-[14px] font-medium text-muted hover:text-text lg:inline">{contact.phone}</a>
-            <Link href={localizedPath("/contact", locale)} className="hidden rounded-[8px] bg-accent px-4 py-2 text-[14px] font-medium text-on-accent shadow-[0_6px_16px_-6px_rgba(30,78,156,0.45)] transition-opacity hover:opacity-90 xl:inline-flex">{zh ? "預約上門視察" : "Request Site Visit"}</Link>
+            <a href={contact.phoneHref} className="link-underline hidden whitespace-nowrap text-[14px] font-medium text-muted hover:text-text 2xl:inline">{contact.phone}</a>
+            <Link href={localizedPath("/contact", locale)} className="hidden whitespace-nowrap rounded-[8px] bg-accent px-4 py-2 text-[14px] font-medium text-on-accent shadow-[0_6px_16px_-6px_rgba(30,78,156,0.45)] transition-opacity hover:opacity-90 xl:inline-flex">{zh ? "預約上門視察" : "Request Site Visit"}</Link>
           </div>
           <button
             type="button"

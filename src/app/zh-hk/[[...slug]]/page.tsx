@@ -139,7 +139,7 @@ export default async function ZhPage({ params }: { params: Promise<{ slug?: stri
       {post ? <JsonLd data={articleSchema({ title: post.zhTitle, description: post.zhDescription, path, datePublished: post.datePublished, dateModified: post.dateModified, locale: "zh-HK" })} /> : null}
       <Breadcrumbs items={[{ name: "主頁", path: "/zh-hk" }, ...(key ? [{ name: title, path }] : [])]} />
       <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-fraunces)] text-[40px] leading-[1.1]">{title}</h1>
-      <p className="mt-5 max-w-3xl text-[18px] leading-7 text-muted">{service?.zhIntro ?? post?.zhSummary ?? (project ? projectTranslations[project.slug].description : undefined) ?? description}</p>
+      <p className="mt-5 max-w-3xl break-words text-[18px] leading-7 text-muted">{service?.zhIntro ?? post?.zhSummary ?? (project ? projectTranslations[project.slug].description : undefined) ?? description}</p>
       {key === "" || key === "services" ? (
         <ul className="mt-10 divide-y divide-border border-y border-border">
           {serviceDetails.map((item) => (
@@ -165,7 +165,7 @@ export default async function ZhPage({ params }: { params: Promise<{ slug?: stri
           {pageSections[key].map((section) => (
             <section key={section.heading} className="border-t border-border pt-6">
               <h2 className="font-[family-name:var(--font-fraunces)] text-[28px]">{section.heading}</h2>
-              <p className="mt-3 text-[16px] leading-7 text-muted">{section.body}</p>
+              <p className="mt-3 break-words text-[16px] leading-7 text-muted">{section.body}</p>
             </section>
           ))}
         </div>
